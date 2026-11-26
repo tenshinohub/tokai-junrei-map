@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>東海オンエア 聖地巡りマップ</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="map.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script defer src="map.js"></script>
+</head>
+<body>
+  <main class="map-page">
+    <header class="map-header">
+      <div class="map-header-copy">
+        <h1>東海オンエア <span>聖地巡りマップ</span></h1>
+        <p class="map-subtitle">東海ドライバーが巡った聖地</p>
+        <p id="map-status" role="status" aria-live="polite">地図データを読み込んでいます。</p>
+      </div>
+      <div class="map-header-sticker" aria-hidden="true">
+        <span class="sticker-star">✦</span>
+        <span class="sticker-pin">📍</span>
+      </div>
+    </header>
+    <section class="map-tools" aria-label="地図の操作">
+      <div class="search-control" id="spot-search-control">
+        <label for="spot-search">スポットを探す</label>
+        <div class="search-field">
+          <span aria-hidden="true">⌕</span>
+          <input id="spot-search" type="search" autocomplete="off" placeholder="スポット名を入力">
+        </div>
+      </div>
+      <div class="map-actions">
+        <button id="show-all-spots" type="button"><span aria-hidden="true">✦</span> 全地点を見る</button>
+      </div>
+    </section>
+    <section class="map-panel" aria-label="スポットマップ">
+      <header class="map-panel-header">
+        <div>
+          <p class="map-panel-eyebrow">LET'S GO ON AN ADVENTURE</p>
+          <h2>スポットマップ</h2>
+        </div>
+        <p>マーカーをタップすると、スポットの情報が見られます。</p>
+        <div class="map-panel-actions">
+          <button id="locate-me" type="button" aria-label="現在地を表示">
+            <span class="location-icon" aria-hidden="true">◎</span>
+            <span class="button-label">現在地を表示</span>
+          </button>
+          <button
+            class="search-toggle"
+            id="toggle-spot-search"
+            type="button"
+            aria-controls="spot-search-control"
+            aria-expanded="false"
+            aria-label="スポット検索を開閉"
+          >
+            <span aria-hidden="true">⌕</span>
+            <span id="search-toggle-label">スポット検索</span>
+          </button>
+        </div>
+      </header>
+      <div id="map" aria-label="聖地巡りマップ"></div>
+    </section>
+    <footer class="map-footer">
+      <span class="footer-spark" aria-hidden="true">✦</span>
+      <span>お気に入りのスポットを見つけてみよう</span>
+      <span class="footer-spark" aria-hidden="true">✦</span>
+    </footer>
+  </main>
+</body>
+</html>
