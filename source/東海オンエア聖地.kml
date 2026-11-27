@@ -698,7 +698,8 @@
     </Placemark>
     <Placemark>
       <name>麺屋 極鶏</name>
-      <styleUrl>#icon-1640-0288D1-labelson-nodesc</styleUrl>
+      <description><![CDATA[https://x.com/tokai_driver/status/1492843797050716162<br>https://x.com/tokai_driver/status/1599383720632676353<br>https://x.com/tokai_driver/status/1873019723363041471]]></description>
+      <styleUrl>#icon-1640-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
           135.7871338,35.0472176,0
@@ -2970,7 +2971,8 @@
     </Placemark>
     <Placemark>
       <name>岩井屋</name>
-      <styleUrl>#icon-1899-0288D1-labelson-nodesc</styleUrl>
+      <description>https://x.com/tokai_driver/status/1463775607574044674</description>
+      <styleUrl>#icon-1899-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
           138.8889553,36.256581,0
@@ -3097,11 +3099,11 @@
     </Placemark>
     <Placemark>
       <name>国道66号線最終点</name>
-      <description><![CDATA[<img src="https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZh1bQhpfuo5DA3qkc7e5x5cdgwnyb9LlliEMBV0JBJ_GELorUlifMj2dWSr3LpIAzYquVePyIJ8RAEgOjRGQJ-B78-Ax7eiC8J47U8U0_-anZoSFf9UG_gSndw-3wrwGoMo4eRS8TbQNiH0qIbwxMbcHUUMesgZtu4rGolCG7PB9AfkmHYpfVw3nj9YLSi3aoEL34J_tvo7GaXeStnLOpNZh4CaRLmAjOI1xAoiII_l1HLcCl3in72DEQ0?authuser=0&fife=s16383" height="200" width="auto" /><br><br>]]></description>
+      <description><![CDATA[<img src="https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZhAp5VnEhvT8H7Ro9RXwCGeKmZIZaNT_AsWczyi0hCgzTaXgg2bBzGaEX2c54bbRXKXEj2KXNa9EhT5rjkZxe8fJrzg-XqErswszCKqj5OTBiqTbhPBnbU7SBSQQEjxBjDmsqR9U7CZ5JxMufIeA3hTOXWBwJciMapsMOu3kKAzAn_RPRZ2ZK2Ac6JsUT5cVWQR1MsC3G8b3n65wCLH7UslHQlWfzMu7XOfuIFAhyMrmEG7nHC0j36URfg?authuser=0&fife=s16383" height="200" width="auto" /><br><br>]]></description>
       <styleUrl>#icon-1899-0288D1-labelson</styleUrl>
       <ExtendedData>
         <Data name="gx_media_links">
-          <value><![CDATA[https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZh1bQhpfuo5DA3qkc7e5x5cdgwnyb9LlliEMBV0JBJ_GELorUlifMj2dWSr3LpIAzYquVePyIJ8RAEgOjRGQJ-B78-Ax7eiC8J47U8U0_-anZoSFf9UG_gSndw-3wrwGoMo4eRS8TbQNiH0qIbwxMbcHUUMesgZtu4rGolCG7PB9AfkmHYpfVw3nj9YLSi3aoEL34J_tvo7GaXeStnLOpNZh4CaRLmAjOI1xAoiII_l1HLcCl3in72DEQ0?authuser=0&fife=s16383]]></value>
+          <value><![CDATA[https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZhAp5VnEhvT8H7Ro9RXwCGeKmZIZaNT_AsWczyi0hCgzTaXgg2bBzGaEX2c54bbRXKXEj2KXNa9EhT5rjkZxe8fJrzg-XqErswszCKqj5OTBiqTbhPBnbU7SBSQQEjxBjDmsqR9U7CZ5JxMufIeA3hTOXWBwJciMapsMOu3kKAzAn_RPRZ2ZK2Ac6JsUT5cVWQR1MsC3G8b3n65wCLH7UslHQlWfzMu7XOfuIFAhyMrmEG7nHC0j36URfg?authuser=0&fife=s16383]]></value>
         </Data>
       </ExtendedData>
       <Point>
@@ -3961,7 +3963,8 @@
     </Placemark>
     <Placemark>
       <name>川口ぼうし</name>
-      <styleUrl>#icon-1899-0288D1-labelson-nodesc</styleUrl>
+      <description>https://x.com/tokai_driver/status/1743528560202260743</description>
+      <styleUrl>#icon-1899-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
           137.163675,34.957617,0
@@ -5231,7 +5234,7 @@
     </Placemark>
     <Placemark>
       <name>완도대성돼지국밥</name>
-      <description>https://x.com/tokai_driver/status/1969628947823382877?s=20</description>
+      <description>https://x.com/tokai_driver/status/1969628947823382877</description>
       <styleUrl>#icon-1577-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5241,7 +5244,7 @@
     </Placemark>
     <Placemark>
       <name>大黒屋 道後店</name>
-      <description>https://x.com/tokai_driver/status/1977261204323418548?s=20</description>
+      <description>https://x.com/tokai_driver/status/1977261204323418548</description>
       <styleUrl>#icon-1577-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5251,7 +5254,7 @@
     </Placemark>
     <Placemark>
       <name>岡崎高原ファミリーゴルフ</name>
-      <description>https://x.com/tokai_driver/status/1992479142827511810?s=20</description>
+      <description>https://x.com/tokai_driver/status/1992479142827511810</description>
       <styleUrl>#icon-1899-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5261,7 +5264,7 @@
     </Placemark>
     <Placemark>
       <name>福虎</name>
-      <description>https://x.com/tokai_driver/status/2000585105144693143?s=20</description>
+      <description>https://x.com/tokai_driver/status/2000585105144693143</description>
       <styleUrl>#icon-1577-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5271,7 +5274,7 @@
     </Placemark>
     <Placemark>
       <name>びっくりドンキー 岡崎南店</name>
-      <description>https://x.com/tokai_driver/status/2021965545042850174?s=20</description>
+      <description>https://x.com/tokai_driver/status/2021965545042850174</description>
       <styleUrl>#icon-1577-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5281,7 +5284,7 @@
     </Placemark>
     <Placemark>
       <name><![CDATA[GB's CAFE AREA4 -AMERICAN DINNER STYLE-]]></name>
-      <description>https://x.com/tokai_driver/status/2034270684202107123?s=20</description>
+      <description>https://x.com/tokai_driver/status/2034270684202107123</description>
       <styleUrl>#icon-1577-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5291,7 +5294,7 @@
     </Placemark>
     <Placemark>
       <name>厚切り牛タンと沖縄料理 居酒屋 乱</name>
-      <description>https://x.com/tokai_driver/status/2049376897784807935?s=20</description>
+      <description>https://x.com/tokai_driver/status/2049376897784807935</description>
       <styleUrl>#icon-1577-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5301,7 +5304,7 @@
     </Placemark>
     <Placemark>
       <name>牧志３丁目 水神</name>
-      <description>https://x.com/tokai_driver/status/2050420654659494140?s=20</description>
+      <description>https://x.com/tokai_driver/status/2050420654659494140</description>
       <styleUrl>#icon-1899-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5311,7 +5314,7 @@
     </Placemark>
     <Placemark>
       <name>希望ヶ丘公園</name>
-      <description>https://x.com/tokai_driver/status/2050812630538113197?s=20</description>
+      <description>https://x.com/tokai_driver/status/2050812630538113197</description>
       <styleUrl>#icon-1720-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5321,7 +5324,7 @@
     </Placemark>
     <Placemark>
       <name>福助の玉子焼き 市場本通り店</name>
-      <description>https://x.com/tokai_driver/status/2050812630538113197?s=20</description>
+      <description>https://x.com/tokai_driver/status/2050812630538113197</description>
       <styleUrl>#icon-1577-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5331,7 +5334,7 @@
     </Placemark>
     <Placemark>
       <name>タージ・マハル</name>
-      <description>https://x.com/tokai_driver/status/2052750121193111786?s=20</description>
+      <description>https://x.com/tokai_driver/status/2052750121193111786</description>
       <styleUrl>#icon-1899-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5341,7 +5344,7 @@
     </Placemark>
     <Placemark>
       <name>Saravana Bhavan</name>
-      <description>https://x.com/tokai_driver/status/2053136473550196811?s=20</description>
+      <description>https://x.com/tokai_driver/status/2053136473550196811</description>
       <styleUrl>#icon-1577-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5351,7 +5354,7 @@
     </Placemark>
     <Placemark>
       <name>フマユーン廟</name>
-      <description>https://x.com/tokai_driver/status/2053136473550196811?s=20</description>
+      <description>https://x.com/tokai_driver/status/2053136473550196811</description>
       <styleUrl>#icon-1899-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5361,7 +5364,7 @@
     </Placemark>
     <Placemark>
       <name>クタブ・ミナー</name>
-      <description>https://x.com/tokai_driver/status/2060357020600189223?s=20</description>
+      <description>https://x.com/tokai_driver/status/2060357020600189223</description>
       <styleUrl>#icon-1899-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5371,7 +5374,7 @@
     </Placemark>
     <Placemark>
       <name>Old Famous Jalebi Wala</name>
-      <description>https://x.com/tokai_driver/status/2060446688012333331?s=20</description>
+      <description>https://x.com/tokai_driver/status/2060446688012333331</description>
       <styleUrl>#icon-1577-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5381,7 +5384,7 @@
     </Placemark>
     <Placemark>
       <name>アーグラ城塞</name>
-      <description>https://x.com/tokai_driver/status/2060536160490033610?s=20</description>
+      <description>https://x.com/tokai_driver/status/2060536160490033610</description>
       <styleUrl>#icon-1899-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5391,7 +5394,7 @@
     </Placemark>
     <Placemark>
       <name>としみつがドライブに拉致されたところ</name>
-      <description>https://x.com/tokai_driver/status/2060783040478187695?s=20</description>
+      <description>https://x.com/tokai_driver/status/2060783040478187695</description>
       <styleUrl>#icon-1899-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5401,7 +5404,7 @@
     </Placemark>
     <Placemark>
       <name>岡崎第一ホテル イースト館</name>
-      <description>https://x.com/tokai_driver/status/2071239599087812699?s=20</description>
+      <description>https://x.com/tokai_driver/status/2071239599087812699</description>
       <styleUrl>#icon-1602-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
@@ -5411,7 +5414,7 @@
     </Placemark>
     <Placemark>
       <name>姉妹麻辣湯</name>
-      <description>https://x.com/tokai_driver/status/2081736035026002343?s=20</description>
+      <description>https://x.com/tokai_driver/status/2081736035026002343</description>
       <styleUrl>#icon-1577-0288D1-labelson</styleUrl>
       <Point>
         <coordinates>
