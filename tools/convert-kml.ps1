@@ -2,13 +2,42 @@ $ErrorActionPreference = 'Stop'
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $sourceDirectory = Join-Path $projectRoot 'source'
-$outputPath = Join-Path $projectRoot 'data\spots.geojson'
+$outputPath = Join-Path $projectRoot 'map\data\spots.geojson'
+$invariantCulture = [System.Globalization.CultureInfo]::InvariantCulture
+
+function Get-SpotLocationKey {
+    param(
+        [double]$Longitude,
+        [double]$Latitude
+    )
+
+    return '{0},{1}' -f $Longitude.ToString('R', $invariantCulture), $Latitude.ToString('R', $invariantCulture)
+}
 
 $kmlFiles = @(Get-ChildItem -LiteralPath $sourceDirectory -Filter '*.kml' -File)
 if ($kmlFiles.Count -ne 1) {
     throw "Expected exactly one KML file in $sourceDirectory, found $($kmlFiles.Count)."
 }
 $inputPath = $kmlFiles[0].FullName
+
+$locationsByCoordinate = @{}
+if (Test-Path -LiteralPath $outputPath -PathType Leaf) {
+    $existingGeoJson = Get-Content -LiteralPath $outputPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($feature in $existingGeoJson.features) {
+        $location = $feature.properties.location
+        $coordinates = $feature.geometry.coordinates
+        if (
+            $location -and
+            $location.country -is [string] -and
+            $coordinates.Count -ge 2
+        ) {
+            $longitude = [double]$coordinates[0]
+            $latitude = [double]$coordinates[1]
+            $key = Get-SpotLocationKey $longitude $latitude
+            $locationsByCoordinate[$key] = $location
+        }
+    }
+}
 
 $document = New-Object System.Xml.XmlDocument
 $document.XmlResolver = $null
@@ -18,7 +47,6 @@ $namespaces = New-Object System.Xml.XmlNamespaceManager($document.NameTable)
 $namespaces.AddNamespace('kml', 'http://www.opengis.net/kml/2.2')
 $placemarks = $document.SelectNodes('//kml:Placemark', $namespaces)
 $features = New-Object System.Collections.Generic.List[object]
-$invariantCulture = [System.Globalization.CultureInfo]::InvariantCulture
 
 function Get-SafeHttpsUrl {
     param([string]$Value)
@@ -87,18 +115,24 @@ foreach ($placemark in $placemarks) {
     $note = [regex]::Replace($note, '[\t\r ]+', ' ')
     $note = [regex]::Replace($note, ' *\n *', "`n").Trim()
 
+    $properties = [ordered]@{
+        name = $nameNode.InnerText.Trim()
+        note = $note
+        links = @($links | Select-Object -Unique)
+        images = @($images | Select-Object -Unique)
+    }
+    $locationKey = Get-SpotLocationKey $longitude $latitude
+    if ($locationsByCoordinate.ContainsKey($locationKey)) {
+        $properties.location = $locationsByCoordinate[$locationKey]
+    }
+
     $features.Add([ordered]@{
         type = 'Feature'
         geometry = [ordered]@{
             type = 'Point'
             coordinates = @($longitude, $latitude)
         }
-        properties = [ordered]@{
-            name = $nameNode.InnerText.Trim()
-            note = $note
-            links = @($links | Select-Object -Unique)
-            images = @($images | Select-Object -Unique)
-        }
+        properties = $properties
     })
 }
 

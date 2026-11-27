@@ -45,9 +45,16 @@
         </div>
         <p>マーカーをタップすると、スポットの情報が見られます。</p>
         <div class="map-panel-actions">
-          <button id="locate-me" type="button" aria-label="現在地を表示">
-            <span class="location-icon" aria-hidden="true">◎</span>
-            <span class="button-label">現在地を表示</span>
+          <button
+            class="area-list-toggle"
+            id="toggle-area-list"
+            type="button"
+            aria-controls="area-list-panel"
+            aria-expanded="false"
+            aria-label="地域別のスポット一覧を開く"
+          >
+            <span aria-hidden="true">▤</span>
+            <span class="button-label">地域別一覧</span>
           </button>
           <button
             class="search-toggle"
@@ -62,7 +69,49 @@
           </button>
         </div>
       </header>
-      <div id="map" aria-label="聖地巡りマップ"></div>
+      <div id="map" aria-label="聖地巡りマップ">
+        <button
+          id="locate-me"
+          type="button"
+          aria-label="現在地を表示"
+          title="現在地を表示"
+        >
+          <span class="location-icon" aria-hidden="true">◎</span>
+        </button>
+        <aside
+          class="area-list-panel"
+          id="area-list-panel"
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby="area-list-title"
+          aria-hidden="true"
+          inert
+        >
+          <header class="spot-details-header">
+            <h2 id="area-list-title">地域別スポット一覧</h2>
+            <button id="close-area-list" type="button" aria-label="地域別一覧を閉じる">×</button>
+          </header>
+          <div class="spot-details-body area-list-body" id="area-list-body">
+            <p class="area-list-help">地方・都道府県または国を開くと、スポット名を確認できます。</p>
+            <div class="area-list-groups" id="area-list-groups"></div>
+          </div>
+        </aside>
+        <aside
+          class="spot-details"
+          id="spot-details"
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby="spot-details-title"
+          aria-hidden="true"
+          inert
+        >
+          <header class="spot-details-header">
+            <h2 id="spot-details-title"></h2>
+            <button id="close-spot-details" type="button" aria-label="スポット情報を閉じる">×</button>
+          </header>
+          <div class="spot-details-body" id="spot-details-body"></div>
+        </aside>
+      </div>
     </section>
     <footer class="map-footer">
       <span class="footer-spark" aria-hidden="true">✦</span>

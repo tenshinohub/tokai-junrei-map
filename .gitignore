@@ -8,5 +8,8 @@ Desktop.ini
 *.swp
 *.swo
 
-# map source files
+# Generated deployment package
+/dist/
+
+# Archived map source files
 source/old/*

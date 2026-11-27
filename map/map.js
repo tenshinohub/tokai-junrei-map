@@ -8,9 +8,57 @@
   const mapTools = document.querySelector(".map-tools");
   const showAllButton = document.getElementById("show-all-spots");
   const locateButton = document.getElementById("locate-me");
+  const spotDetails = document.getElementById("spot-details");
+  const spotDetailsTitle = document.getElementById("spot-details-title");
+  const spotDetailsBody = document.getElementById("spot-details-body");
+  const closeSpotDetailsButton = document.getElementById("close-spot-details");
+  const areaListPanel = document.getElementById("area-list-panel");
+  const areaListToggle = document.getElementById("toggle-area-list");
+  const closeAreaListButton = document.getElementById("close-area-list");
+  const areaListBody = document.getElementById("area-list-body");
+  const areaListGroups = document.getElementById("area-list-groups");
   const markerGroup = L.markerClusterGroup();
   const spots = [];
+  const spotMarkers = new Map();
+  const japaneseRegions = [
+    { name: "北海道", prefectures: ["北海道"] },
+    {
+      name: "東北",
+      prefectures: ["青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県"],
+    },
+    {
+      name: "関東",
+      prefectures: ["茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県"],
+    },
+    { name: "甲信越", prefectures: ["新潟県", "山梨県", "長野県"] },
+    { name: "北陸", prefectures: ["富山県", "石川県", "福井県"] },
+    { name: "東海", prefectures: ["岐阜県", "静岡県", "愛知県", "三重県"] },
+    {
+      name: "近畿",
+      prefectures: ["滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県"],
+    },
+    {
+      name: "中国",
+      prefectures: ["鳥取県", "島根県", "岡山県", "広島県", "山口県"],
+    },
+    { name: "四国", prefectures: ["徳島県", "香川県", "愛媛県", "高知県"] },
+    {
+      name: "九州・沖縄",
+      prefectures: [
+        "福岡県",
+        "佐賀県",
+        "長崎県",
+        "熊本県",
+        "大分県",
+        "宮崎県",
+        "鹿児島県",
+        "沖縄県",
+      ],
+    },
+  ];
   let spotsLoaded = false;
+  let selectedSpot = null;
+  let selectedMarker = null;
   const minimumXLoadingMs = 350;
   let xWidgetsPromise = null;
   let currentLocationMarker = null;
@@ -22,6 +70,11 @@
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
   }).addTo(map);
   map.addLayer(markerGroup);
+  L.DomEvent.disableClickPropagation(spotDetails);
+  L.DomEvent.disableScrollPropagation(spotDetailsBody);
+  L.DomEvent.disableClickPropagation(areaListPanel);
+  L.DomEvent.disableScrollPropagation(areaListBody);
+  L.DomEvent.disableClickPropagation(locateButton);
 
   map.on("locationfound", (event) => {
     if (currentAccuracyCircle) map.removeLayer(currentAccuracyCircle);
@@ -215,14 +268,10 @@
     }
   }
 
-  function createPopup(spot) {
+  function createSpotContent(spot) {
     const container = document.createElement("div");
-    container.className = "spot-popup";
+    container.className = "spot-details-content";
     const xPosts = [];
-
-    const heading = document.createElement("h2");
-    heading.textContent = spot.properties.name;
-    container.append(heading);
 
     const mapLinks = document.createElement("nav");
     mapLinks.className = "spot-map-links";
@@ -310,6 +359,266 @@
     return { container, xPosts };
   }
 
+  function createAreaDetails(label, areaSpots, className = "area-list-group") {
+    const details = document.createElement("details");
+    details.className = className;
+    const summary = document.createElement("summary");
+    summary.textContent = `${label}（${areaSpots.length}件）`;
+    details.append(summary);
+    return details;
+  }
+
+  function createAreaSpotList(areaSpots) {
+    const list = document.createElement("ul");
+    list.className = "area-list-spots";
+    const sortedSpots = [...areaSpots].sort((first, second) =>
+      first.properties.name.localeCompare(second.properties.name, "ja"),
+    );
+    for (const spot of sortedSpots) {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.className = "area-list-spot";
+      button.type = "button";
+      button.textContent = spot.properties.name;
+      button.addEventListener("click", () => navigateToSpot(spot));
+      item.append(button);
+      list.append(item);
+    }
+    return list;
+  }
+
+  function renderAreaList() {
+    const groups = document.createDocumentFragment();
+    const japaneseSpots = spots.filter(
+      (spot) => spot.properties.location.country === "日本",
+    );
+
+    if (japaneseSpots.length > 0) {
+      const japanSection = document.createElement("section");
+      japanSection.className = "area-list-section";
+      const japanHeading = document.createElement("h3");
+      japanHeading.textContent = "日本";
+      japanSection.append(japanHeading);
+
+      const okazakiSpots = japaneseSpots.filter(
+        (spot) => spot.properties.location.municipality === "岡崎市",
+      );
+      if (okazakiSpots.length > 0) {
+        const okazakiGroup = createAreaDetails("岡崎市", okazakiSpots);
+        okazakiGroup.append(createAreaSpotList(okazakiSpots));
+        japanSection.append(okazakiGroup);
+      }
+
+      for (const region of japaneseRegions) {
+        const regionSpots = japaneseSpots.filter(
+          (spot) =>
+            spot.properties.location.municipality !== "岡崎市" &&
+            spot.properties.location.region === region.name,
+        );
+        if (regionSpots.length === 0) continue;
+
+        const regionGroup = createAreaDetails(`${region.name}地方`, regionSpots);
+        for (const prefecture of region.prefectures) {
+          const prefectureSpots = regionSpots.filter(
+            (spot) => spot.properties.location.prefecture === prefecture,
+          );
+          if (prefectureSpots.length === 0) continue;
+
+          const prefectureGroup = createAreaDetails(
+            prefecture,
+            prefectureSpots,
+            "area-list-subgroup",
+          );
+          prefectureGroup.append(createAreaSpotList(prefectureSpots));
+          regionGroup.append(prefectureGroup);
+        }
+
+        const listedPrefectures = new Set(region.prefectures);
+        const unlistedPrefectureSpots = regionSpots.filter(
+          (spot) => !listedPrefectures.has(spot.properties.location.prefecture),
+        );
+        if (unlistedPrefectureSpots.length > 0) {
+          const unlistedGroup = createAreaDetails(
+            "都道府県未分類",
+            unlistedPrefectureSpots,
+            "area-list-subgroup",
+          );
+          unlistedGroup.append(createAreaSpotList(unlistedPrefectureSpots));
+          regionGroup.append(unlistedGroup);
+        }
+
+        japanSection.append(regionGroup);
+      }
+
+      const listedRegions = new Set(japaneseRegions.map((region) => region.name));
+      const unlistedRegionSpots = japaneseSpots.filter(
+        (spot) =>
+          spot.properties.location.municipality !== "岡崎市" &&
+          !listedRegions.has(spot.properties.location.region),
+      );
+      if (unlistedRegionSpots.length > 0) {
+        const unlistedGroup = createAreaDetails(
+          "地域未分類",
+          unlistedRegionSpots,
+        );
+        unlistedGroup.append(createAreaSpotList(unlistedRegionSpots));
+        japanSection.append(unlistedGroup);
+      }
+
+      groups.append(japanSection);
+    }
+
+    const countryNames = [
+      ...new Set(
+        spots
+          .map((spot) => spot.properties.location.country)
+          .filter(
+            (country) => country !== "日本" && country !== "分類未設定",
+          ),
+      ),
+    ].sort((first, second) => first.localeCompare(second, "ja"));
+
+    if (countryNames.length > 0) {
+      const overseasSection = document.createElement("section");
+      overseasSection.className = "area-list-section";
+      const overseasHeading = document.createElement("h3");
+      overseasHeading.textContent = "海外";
+      overseasSection.append(overseasHeading);
+
+      for (const country of countryNames) {
+        const countrySpots = spots.filter(
+          (spot) => spot.properties.location.country === country,
+        );
+        const countryGroup = createAreaDetails(country, countrySpots);
+        countryGroup.append(createAreaSpotList(countrySpots));
+        overseasSection.append(countryGroup);
+      }
+
+      groups.append(overseasSection);
+    }
+
+    const unclassifiedSpots = spots.filter(
+      (spot) => spot.properties.location.country === "分類未設定",
+    );
+    if (unclassifiedSpots.length > 0) {
+      const unclassifiedSection = document.createElement("section");
+      unclassifiedSection.className = "area-list-section";
+      const unclassifiedHeading = document.createElement("h3");
+      unclassifiedHeading.textContent = "分類未設定";
+      unclassifiedSection.append(unclassifiedHeading);
+      unclassifiedSection.append(
+        createAreaSpotList(unclassifiedSpots),
+      );
+      groups.append(unclassifiedSection);
+    }
+
+    areaListGroups.replaceChildren(groups);
+  }
+
+  function closeAreaList(restoreFocus = true) {
+    if (!areaListPanel.classList.contains("is-open")) return;
+
+    areaListPanel.classList.remove("is-open");
+    areaListPanel.setAttribute("aria-hidden", "true");
+    areaListPanel.inert = true;
+    areaListToggle.setAttribute("aria-expanded", "false");
+    if (restoreFocus) areaListToggle.focus({ preventScroll: true });
+  }
+
+  function openAreaList() {
+    if (spotDetails.classList.contains("is-open")) closeSpotDetails();
+
+    areaListPanel.inert = false;
+    areaListPanel.setAttribute("aria-hidden", "false");
+    areaListPanel.classList.add("is-open");
+    areaListToggle.setAttribute("aria-expanded", "true");
+    closeAreaListButton.focus({ preventScroll: true });
+  }
+
+  function closeSpotDetails() {
+    if (!spotDetails.classList.contains("is-open")) return;
+
+    spotDetails.classList.remove("is-open");
+    spotDetails.setAttribute("aria-hidden", "true");
+    spotDetails.inert = true;
+
+    const markerElement = selectedMarker?.getElement();
+    selectedSpot = null;
+    selectedMarker = null;
+    markerElement?.focus();
+  }
+
+  function openSpotDetails(spot, details, marker) {
+    if (areaListPanel.classList.contains("is-open")) closeAreaList(false);
+
+    const wasOpen = spotDetails.classList.contains("is-open");
+    selectedSpot = spot;
+    selectedMarker = marker;
+    spotDetailsTitle.textContent = spot.properties.name;
+    spotDetailsBody.replaceChildren(details.container);
+    spotDetails.inert = false;
+    spotDetails.setAttribute("aria-hidden", "false");
+    spotDetails.classList.add("is-open");
+
+    if (!wasOpen && window.matchMedia("(max-width: 720px)").matches) {
+      map.panTo(marker.getLatLng(), { animate: false });
+      map.panBy([0, -Math.round(map.getSize().y * 0.2)], {
+        animate: false,
+      });
+    }
+
+    closeSpotDetailsButton.focus({ preventScroll: true });
+    renderXEmbeds(details.xPosts);
+  }
+
+  function navigateToSpot(spot) {
+    closeAreaList(false);
+    if (search.value) {
+      search.value = "";
+      updateMarkers();
+    }
+
+    const marker = spotMarkers.get(spot);
+    if (!marker) {
+      status.textContent = `「${spot.properties.name}」のマーカーを表示できませんでした。`;
+      return;
+    }
+
+    const target = marker.getLatLng();
+    const targetZoom = 16;
+    const showDetails = () =>
+      openSpotDetails(spot, createSpotContent(spot), marker);
+    if (
+      map.getZoom() === targetZoom &&
+      map.getCenter().distanceTo(target) < 1
+    ) {
+      showDetails();
+      return;
+    }
+
+    map.once("moveend", showDetails);
+    map.flyTo(target, targetZoom, { duration: 0.6 });
+  }
+
+  closeSpotDetailsButton.addEventListener("click", closeSpotDetails);
+  areaListToggle.addEventListener("click", () => {
+    if (areaListPanel.classList.contains("is-open")) {
+      closeAreaList();
+    } else {
+      openAreaList();
+    }
+  });
+  closeAreaListButton.addEventListener("click", () => closeAreaList());
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      if (areaListPanel.classList.contains("is-open")) {
+        closeAreaList();
+      } else {
+        closeSpotDetails();
+      }
+    }
+  });
+
   function showSpotLabel(marker, verticalOffset) {
     const tooltip = marker.getTooltip();
     tooltip.options.direction = "top";
@@ -395,7 +704,10 @@
     status.textContent = `${visibleCount} / ${spots.length} 件を表示しています。`;
   }
 
-  map.on("moveend", updateSpotCount);
+  map.on("moveend", () => {
+    updateSpotLabels();
+    updateSpotCount();
+  });
 
   function updateMarkers(query = "") {
     const normalizedQuery = query.trim().toLocaleLowerCase("ja");
@@ -403,7 +715,11 @@
       spot.properties.name.toLocaleLowerCase("ja").includes(normalizedQuery),
     );
 
+    if (selectedSpot && !visibleSpots.includes(selectedSpot)) {
+      closeSpotDetails();
+    }
     markerGroup.clearLayers();
+    spotMarkers.clear();
     for (const spot of visibleSpots) {
       const [longitude, latitude] = spot.geometry.coordinates;
       const marker = L.marker([latitude, longitude]);
@@ -417,31 +733,17 @@
         interactive: false,
         className: "spot-name-tooltip",
       });
-      const popup = createPopup(spot);
-      const popupMaxHeight = Math.floor(map.getSize().y * 0.75);
-      marker.bindPopup(popup.container, {
-        minWidth: Math.min(250, map.getSize().x - 52),
-        maxWidth: 550,
-        maxHeight: popupMaxHeight,
-        autoPan: false,
-      });
-      marker.on("popupopen", () => {
-        if (window.matchMedia("(max-width: 600px)").matches) {
-          map.panTo(marker.getLatLng(), { animate: false });
-          map.panBy([0, -Math.floor(popupMaxHeight * 0.55)], {
-            animate: false,
-          });
-        }
-        renderXEmbeds(popup.xPosts);
-      });
+      const details = createSpotContent(spot);
+      marker.on("click", () => openSpotDetails(spot, details, marker));
       markerGroup.addLayer(marker);
+      spotMarkers.set(spot, marker);
     }
     updateSpotLabels();
     updateSpotCount();
   }
 
   async function loadSpots() {
-    const response = await fetch("../data/spots.geojson");
+    const response = await fetch("./data/spots.geojson");
     if (!response.ok) {
       throw new Error(`スポットデータを取得できませんでした (${response.status})`);
     }
@@ -475,6 +777,10 @@
         throw new Error("スポットデータに不正な地点が含まれています。");
       }
 
+      const location = properties.location &&
+        typeof properties.location === "object"
+        ? properties.location
+        : {};
       spots.push({
         ...feature,
         properties: {
@@ -482,11 +788,27 @@
           note: typeof properties.note === "string" ? properties.note : "",
           links: properties.links,
           images: properties.images,
+          location: {
+            country:
+              typeof location.country === "string" && location.country.trim()
+                ? location.country.trim()
+                : "分類未設定",
+            region: typeof location.region === "string" ? location.region.trim() : "",
+            prefecture:
+              typeof location.prefecture === "string"
+                ? location.prefecture.trim()
+                : "",
+            municipality:
+              typeof location.municipality === "string"
+                ? location.municipality.trim()
+                : "",
+          },
         },
       });
     }
 
     spotsLoaded = true;
+    renderAreaList();
     updateMarkers();
   }
 
