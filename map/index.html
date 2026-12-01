@@ -13,6 +13,15 @@
   <script defer src="map.js"></script>
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand" href="https://tokai-driver.com/">東海ドライバー</a>
+    <nav aria-label="メインナビゲーション">
+      <a href="https://tokai-driver.com/">ホーム</a>
+      <a href="https://tokai-driver.com/profile/">プロフィール</a>
+      <a href="https://tokai-driver.com/map/" aria-current="page">聖地巡りマップ</a>
+      <a href="https://x.com/tokai_driver">𝕏</a>
+    </nav>
+  </header>
   <main class="map-page">
     <header class="map-header">
       <div class="map-header-copy">
@@ -32,8 +41,6 @@
           <span aria-hidden="true">⌕</span>
           <input id="spot-search" type="search" autocomplete="off" placeholder="スポット名を入力">
         </div>
-      </div>
-      <div class="map-actions">
         <button id="show-all-spots" type="button"><span aria-hidden="true">✦</span> 全地点を見る</button>
       </div>
     </section>

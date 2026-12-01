@@ -7403,7 +7403,7 @@
 
                                                       ],
                                             "images":  [
-                                                           "https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZhAp5VnEhvT8H7Ro9RXwCGeKmZIZaNT_AsWczyi0hCgzTaXgg2bBzGaEX2c54bbRXKXEj2KXNa9EhT5rjkZxe8fJrzg-XqErswszCKqj5OTBiqTbhPBnbU7SBSQQEjxBjDmsqR9U7CZ5JxMufIeA3hTOXWBwJciMapsMOu3kKAzAn_RPRZ2ZK2Ac6JsUT5cVWQR1MsC3G8b3n65wCLH7UslHQlWfzMu7XOfuIFAhyMrmEG7nHC0j36URfg?authuser=0\u0026fife=s16383"
+                                                           "https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZiN4sr_v4mAyJy9VdmmSKOU4ihrxbNyx7s_JbKcfR6oWT_njogxYKKMduRUWMqHNLg1WYdWDUWmndVzHQF_4OFaP9FLSFXlrDeL8u4cWdfe60RMtkbpSlKoCgZXqE7nkVxfIDi_-Jey6H6e_i6hvUyYuMJY4GYEIhxkQh_FhCMKT_bxCPDOTEZRckSLHnNxRLcetD_fI6zFowr7ZSLeKeXCqs6LLIQGqzMZeArxOHJvmpqlFwpAfzUaKto?authuser=0\u0026fife=s16383"
                                                        ],
                                             "location":  {
                                                              "country":  "アメリカ合衆国",
@@ -13473,6 +13473,26 @@
                                                              "region":  "東海",
                                                              "prefecture":  "愛知県"
                                                          }
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "Point",
+                                          "coordinates":  [
+                                                              135.4959415,
+                                                              34.7017423
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "name":  "La Maison du R OSAKA",
+                                            "note":  "",
+                                            "links":  [
+                                                          "https://x.com/tokai_driver/status/2127731044157977018"
+                                                      ],
+                                            "images":  [
+
+                                                       ]
                                         }
                      }
                  ]
